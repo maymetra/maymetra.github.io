@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Artem Iamashev</title>
+<meta name="description" content="Software engineer in Aachen, Germany. Internal enterprise systems, mostly Java.">
+<meta property="og:title" content="Artem Iamashev">
+<meta property="og:description" content="Software engineer in Aachen, Germany.">
+<meta property="og:type" content="profile">
+<meta property="og:url" content="https://iamashev.de/">
+<meta name="theme-color" content="#e9ebea" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#14181a" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2335705f'/%3E%3Cpath d='M7 23 L16 9 L25 23' stroke='%23e9ebea' stroke-width='2.2' fill='none'/%3E%3C/svg%3E">
+
+<style>
+:root {
+  --paper:      #e9ebea;
+  --paper-sunk: #e2e5e3;
+  --ink:        #1c2321;
+  --ink-soft:   #56635e;
+  --rule:       #c3c9c6;
+  --accent:     #2f6b5c;
+  --brass:      #8a6f2e;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper:      #14181a;
+    --paper-sunk: #191e20;
+    --ink:        #dde3e0;
+    --ink-soft:   #8d9a95;
+    --rule:       #2c3336;
+    --accent:     #74b7a3;
+    --brass:      #c2a45c;
+  }
+}
+
+/* Type roles: monospace is the display face, serif carries the reading. */
+:root {
+  --mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, "DejaVu Sans Mono", monospace;
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: 1.0625rem;
+  line-height: 1.62;
+  padding: clamp(2rem, 7vw, 5.5rem) clamp(1.25rem, 6vw, 3rem) 4rem;
+}
+
+.sheet {
+  max-width: 46rem;
+  margin: 0 auto;
+}
+
+a {
+  color: inherit;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+}
+a:hover { color: var(--accent); }
+a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* ---------- masthead ---------- */
+
+.masthead {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: start;
+  gap: 1rem;
+}
+
+.name {
+  margin: 0;
+  font-family: var(--mono);
+  font-size: clamp(1.5rem, 5.4vw, 2.1rem);
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  line-height: 1.15;
+}
+
+.tagline {
+  margin: 0.7rem 0 0;
+  font-style: italic;
+  color: var(--ink-soft);
+  max-width: 30rem;
+}
+
+.coords {
+  font-family: var(--mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  text-align: right;
+  line-height: 1.7;
+  white-space: nowrap;
+}
+
+.lang {
+  margin-top: 0.45rem;
+  display: flex;
+  gap: 0.4rem;
+  justify-content: flex-end;
+}
+.lang button {
+  font: inherit;
+  font-family: var(--mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.09em;
+  background: none;
+  border: 0;
+  padding: 0.15rem 0.1rem;
+  color: var(--ink-soft);
+  cursor: pointer;
+  border-bottom: 1px solid transparent;
+}
+.lang button:hover { color: var(--ink); }
+.lang button[aria-current="true"] {
+  color: var(--ink);
+  border-bottom-color: var(--brass);
+}
+
+/* ---------- index with dot leaders (the signature) ---------- */
+
+.index {
+  margin: clamp(2.2rem, 6vw, 3.2rem) 0 0;
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+  padding: 0.9rem 0;
+}
+
+.index__row {
+  display: flex;
+  align-items: baseline;
+  gap: 0;
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  padding: 0.28rem 0;
+  text-decoration: none;
+  color: var(--ink);
+}
+.index__row:hover { color: var(--accent); }
+.index__row:hover .index__lead { border-bottom-color: var(--accent); }
+
+.index__name { text-transform: uppercase; }
+
+.index__lead {
+  flex: 1 1 auto;
+  min-width: 1.5rem;
+  margin: 0 0.7em;
+  transform: translateY(-0.3em);
+  border-bottom: 1px dotted var(--rule);
+}
+
+.index__note {
+  color: var(--ink-soft);
+  text-align: right;
+}
+
+/* ---------- sections ---------- */
+
+.section {
+  margin-top: clamp(2.4rem, 6vw, 3.4rem);
+  scroll-margin-top: 2rem;
+}
+
+.section__label {
+  font-family: var(--mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  margin: 0 0 0.55rem;
+  font-weight: 500;
+}
+
+.section p { margin: 0 0 0.9rem; }
+.section p:last-child { margin-bottom: 0; }
+
+.lede {
+  margin-top: clamp(1.8rem, 5vw, 2.6rem);
+  font-size: 1.1875rem;
+  line-height: 1.55;
+}
+
+@media (min-width: 62rem) {
+  .section {
+    display: grid;
+    grid-template-columns: 8.5rem 1fr;
+    gap: 0 1.75rem;
+  }
+  .section__label {
+    margin: 0.42rem 0 0;
+    text-align: right;
+  }
+  .lede { padding-left: 10.25rem; }
+}
+
+/* ---------- work entry ---------- */
+
+.entry__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 0.9rem;
+  margin-bottom: 0.5rem;
+}
+.entry__org { font-weight: 600; }
+.entry__span {
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.05em;
+  color: var(--ink-soft);
+}
+
+.stamp {
+  font-family: var(--mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  margin: 0 0 0.9rem;
+}
+
+.stack {
+  margin: 0.85rem 0 0;
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  line-height: 1.85;
+  letter-spacing: 0.03em;
+  color: var(--ink-soft);
+}
+
+/* ---------- contact ---------- */
+
+.contact {
+  margin: 0;
+  display: grid;
+  gap: 0.35rem;
+  font-family: var(--mono);
+  font-size: 0.8125rem;
+  letter-spacing: 0.03em;
+}
+.contact div { display: flex; gap: 0.9rem; }
+.contact dt {
+  color: var(--ink-soft);
+  min-width: 4.5rem;
+  text-transform: uppercase;
+  font-size: 0.6875rem;
+  letter-spacing: 0.09em;
+  padding-top: 0.15rem;
+}
+.contact dd { margin: 0; }
+
+/* ---------- colophon ---------- */
+
+.colophon {
+  margin-top: clamp(3rem, 8vw, 4.5rem);
+  padding-top: 1rem;
+  border-top: 1px solid var(--rule);
+  font-family: var(--mono);
+  font-size: 0.6875rem;
+  line-height: 1.9;
+  letter-spacing: 0.05em;
+  color: var(--ink-soft);
+}
+
+/* ---------- entrance ---------- */
+
+.rise {
+  opacity: 0;
+  transform: translateY(0.5rem);
+  animation: rise 0.55s cubic-bezier(0.2, 0.7, 0.3, 1) forwards;
+}
+.rise:nth-child(1) { animation-delay: 0.02s; }
+.rise:nth-child(2) { animation-delay: 0.10s; }
+.rise:nth-child(3) { animation-delay: 0.18s; }
+
+@keyframes rise {
+  to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rise { animation: none; opacity: 1; transform: none; }
+  html { scroll-behavior: auto; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+</style>
+</head>
+
+<body>
+<main class="sheet">
+
+  <header class="masthead rise">
+    <div>
+      <h1 class="name">Artem Iamashev</h1>
+      <p class="tagline" data-i18n="tagline"></p>
+    </div>
+    <div>
+      <div class="coords">
+        Aachen, DE<br>
+        50.7753&deg;&nbsp;N&nbsp;&middot;&nbsp;6.0839&deg;&nbsp;E
+      </div>
+      <div class="lang">
+        <button type="button" data-lang="en">EN</button>
+        <button type="button" data-lang="de">DE</button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="index rise" aria-label="Sections">
+    <a class="index__row" href="#now">
+      <span class="index__name" data-i18n="nav.now"></span>
+      <span class="index__lead" aria-hidden="true"></span>
+      <span class="index__note" data-date></span>
+    </a>
+    <a class="index__row" href="#work">
+      <span class="index__name" data-i18n="nav.work"></span>
+      <span class="index__lead" aria-hidden="true"></span>
+      <span class="index__note" data-i18n="nav.work.note"></span>
+    </a>
+    <a class="index__row" href="#beside">
+      <span class="index__name" data-i18n="nav.beside"></span>
+      <span class="index__lead" aria-hidden="true"></span>
+      <span class="index__note" data-i18n="nav.beside.note"></span>
+    </a>
+    <a class="index__row" href="#contact">
+      <span class="index__name" data-i18n="nav.contact"></span>
+      <span class="index__lead" aria-hidden="true"></span>
+      <span class="index__note" data-i18n="nav.contact.note"></span>
+    </a>
+  </nav>
+
+  <p class="lede rise" data-i18n="lede"></p>
+
+  <section class="section" id="now">
+    <h2 class="section__label" data-i18n="label.now"></h2>
+    <div>
+      <p class="stamp"><span data-i18n="stamp.prefix"></span> <time data-date></time></p>
+      <p data-i18n="now.p1"></p>
+      <p data-i18n="now.p2"></p>
+      <p data-i18n="now.p3"></p>
+    </div>
+  </section>
+
+  <section class="section" id="work">
+    <h2 class="section__label" data-i18n="label.work"></h2>
+    <div>
+      <div class="entry__head">
+        <span class="entry__org">PSI Software SE</span>
+        <span class="entry__span" data-i18n="work.span"></span>
+      </div>
+      <p data-i18n="work.p1"></p>
+      <p data-i18n="work.p2"></p>
+      <p class="stack">Java &middot; Spring &middot; TypeScript &middot; Python &middot; SQL &middot; Docker &middot; Linux &middot; Git</p>
+    </div>
+  </section>
+
+  <section class="section" id="beside">
+    <h2 class="section__label" data-i18n="label.beside"></h2>
+    <div>
+      <p data-i18n="beside.p1"></p>
+      <p data-i18n="beside.p2"></p>
+    </div>
+  </section>
+
+  <section class="section" id="contact">
+    <h2 class="section__label" data-i18n="label.contact"></h2>
+    <dl class="contact">
+      <div>
+        <dt data-i18n="contact.mail"></dt>
+        <dd><a href="mailto:artem@iamashev.de">artem@iamashev.de</a></dd>
+      </div>
+      <div>
+        <dt>GitHub</dt>
+        <dd><a href="https://github.com/maymetra" rel="me">github.com/maymetra</a></dd>
+      </div>
+    </dl>
+  </section>
+
+  <footer class="colophon">
+    <span data-i18n="colophon"></span>
+  </footer>
+
+</main>
+
+<script>
+/* All page copy lives here. Edit text in one place; markup stays untouched. */
+/* Bump this when the Now section stops being true. yyyy-mm. */
+const UPDATED = "2026-07";
+
+const COPY = {
+  en: {
+    "tagline": "Software engineer in Aachen. I build the software companies run on the inside.",
+
+    "nav.now":          "Now",
+    "nav.work":         "Work",
+    "nav.work.note":    "PSI Software SE",
+    "nav.beside":       "Beside work",
+    "nav.beside.note":  "Side projects, agents",
+    "nav.contact":      "Contact",
+    "nav.contact.note": "Mail, GitHub",
+
+    "lede": "Five years at the same company and three different jobs inside it. For the past year I have been building one system on my own, starting from an empty repository.",
+
+    "label.now": "Now",
+    "stamp.prefix": "As of",
+    "now.p1": "Finishing my bachelor at RWTH Aachen. The degree is called Electrical Engineering, Information Technology and Computer Engineering, and I spent it almost entirely on the information technology side.",
+    "now.p2": "The thesis is written: Algorithm-Based Automated Endurance Characterization of VCM Devices on Sub-10 ns Timescales. VCM cells are a resistive memory technology. Finding out how long they last means switching them over and over and measuring what happens in under ten nanoseconds, which is too fast and far too repetitive to do by hand, so the whole procedure runs from a Python script.",
+    "now.p3": "Also working through Claude Code in Action from Anthropic Academy.",
+
+    "label.work": "Work",
+    "work.span": "Aachen, since 2021",
+    "work.p1": "I started in development, spent a while writing test automation, then moved into quality control. In June 2025 I started QCP there, my own project for the things the department actually does every day.",
+    "work.p2": "Nobody else works on it. Frontend, backend, database, deployment, tests, support and deciding what gets built next are all mine. First system I have owned end to end.",
+
+    "label.beside": "Beside work",
+    "beside.p1": "My side projects are usually systems for organising and processing data, with an LLM or a diffusion model wired in somewhere. The languages have drifted over the years: Java first, Python for the thesis, JavaScript and TypeScript at the moment. A lot of the work now happens through coding agents, mostly Claude Code and Codex.",
+    "beside.p2": "Away from the screen: history, philosophy of religion, linguistics, and a fairly indiscriminate appetite for music. Russian is my first language, German and English come after it, Portuguese is in progress.",
+
+    "label.contact": "Contact",
+    "contact.mail": "Mail",
+
+    "colophon": "Handwritten HTML. System fonts, no trackers, no cookies, no third-party requests."
+  },
+
+  de: {
+    "tagline": "Softwareentwickler in Aachen. Ich baue die Software, mit der Unternehmen intern arbeiten.",
+
+    "nav.now":          "Aktuell",
+    "nav.work":         "Arbeit",
+    "nav.work.note":    "PSI Software SE",
+    "nav.beside":       "Nebenbei",
+    "nav.beside.note":  "Eigene Projekte, Agenten",
+    "nav.contact":      "Kontakt",
+    "nav.contact.note": "Mail, GitHub",
+
+    "lede": "F\u00fcnf Jahre in derselben Firma, drei verschiedene T\u00e4tigkeiten darin. Seit gut einem Jahr baue ich ein System allein auf, angefangen bei einem leeren Repository.",
+
+    "label.now": "Aktuell",
+    "stamp.prefix": "Stand",
+    "now.p1": "Ich schlie\u00dfe meinen Bachelor an der RWTH Aachen ab. Der Studiengang hei\u00dft Elektrotechnik, Informationstechnik und Technische Informatik; verbracht habe ich ihn fast vollst\u00e4ndig auf der informationstechnischen Seite.",
+    "now.p2": "Die Arbeit ist geschrieben: Algorithm-Based Automated Endurance Characterization of VCM Devices on Sub-10 ns Timescales. VCM-Zellen sind eine resistive Speichertechnologie. Um ihre Lebensdauer zu bestimmen, schaltet man sie wieder und wieder und misst, was in weniger als zehn Nanosekunden passiert. Von Hand ist das zu schnell und viel zu monoton, also l\u00e4uft die gesamte Prozedur \u00fcber ein Python-Skript.",
+    "now.p3": "Nebenbei arbeite ich mich durch Claude Code in Action von der Anthropic Academy.",
+
+    "label.work": "Arbeit",
+    "work.span": "Aachen, seit 2021",
+    "work.p1": "Angefangen habe ich in der Entwicklung, danach eine Weile Testautomatisierung geschrieben, dann in die Qualit\u00e4tssicherung gewechselt. Im Juni 2025 habe ich dort QCP begonnen, mein eigenes Projekt f\u00fcr das, womit die Abteilung tats\u00e4chlich jeden Tag arbeitet.",
+    "work.p2": "Au\u00dfer mir arbeitet niemand daran. Frontend, Backend, Datenbank, Deployment, Tests, Support und die Entscheidung, was als N\u00e4chstes gebaut wird, liegen bei mir. Das erste System, das mir von Anfang bis Ende geh\u00f6rt.",
+
+    "label.beside": "Nebenbei",
+    "beside.p1": "Meine eigenen Projekte sind meistens Systeme zum Organisieren und Verarbeiten von Daten, mit einem LLM oder einem Diffusionsmodell irgendwo darin. Die Sprachen haben sich \u00fcber die Jahre verschoben: erst Java, Python f\u00fcr die Bachelorarbeit, aktuell JavaScript und TypeScript. Ein gro\u00dfer Teil der Arbeit l\u00e4uft inzwischen \u00fcber Coding-Agenten, vor allem Claude Code und Codex.",
+    "beside.p2": "Abseits des Bildschirms: Geschichte, Religionsphilosophie, Linguistik und ein ziemlich wahlloser Appetit auf Musik. Russisch ist meine Muttersprache, Deutsch und Englisch kommen danach, Portugiesisch ist in Arbeit.",
+
+    "label.contact": "Kontakt",
+    "contact.mail": "Mail",
+
+    "colophon": "Handgeschriebenes HTML. Systemschriften, kein Tracking, keine Cookies, keine Drittanbieter."
+  }
+};
+
+function setLanguage(lang) {
+  const dict = COPY[lang] || COPY.en;
+  document.documentElement.lang = lang;
+  document.querySelectorAll("[data-i18n]").forEach(function (el) {
+    const value = dict[el.dataset.i18n];
+    if (value !== undefined) el.textContent = value;
+  });
+  document.querySelectorAll(".lang button").forEach(function (btn) {
+    btn.setAttribute("aria-current", String(btn.dataset.lang === lang));
+  });
+
+  const stamped = new Date(UPDATED + "-01T00:00:00Z");
+  const month = new Intl.DateTimeFormat(lang === "de" ? "de-DE" : "en-GB", {
+    month: "long", year: "numeric", timeZone: "UTC"
+  }).format(stamped);
+  document.querySelectorAll("[data-date]").forEach(function (el) {
+    el.textContent = month;
+    if (el.tagName === "TIME") el.setAttribute("datetime", UPDATED);
+  });
+}
+
+document.querySelectorAll(".lang button").forEach(function (btn) {
+  btn.addEventListener("click", function () { setLanguage(btn.dataset.lang); });
+});
+
+setLanguage((navigator.language || "en").toLowerCase().startsWith("de") ? "de" : "en");
+</script>
+</body>
+</html>
